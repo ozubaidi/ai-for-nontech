@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Field Guide — BM / EN (Frame by Frame)</title>
+  <link rel="icon" type="image/jpeg" href="assets/edy-logo-clay.jpg" />
+  <meta name="description" content="Panduan santai dan visual untuk faham AI tanpa istilah teknikal. Bilingual BM & English guide to Gemini, Antigravity, ChatGPT, Codex, Claude, Qwen, ElevenLabs, Wispr, Flow & more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">
+          <img src="assets/edy-logo-clay.jpg" alt="Edy avatar logo" />
+        </span>
+        <span class="brand-text">AI Field Guide</span>
+        <span class="brand-badge">Frame by Frame</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#what-is-ai" data-i18n="nav_what">What is AI</a>
+        <a href="#types-of-ai" data-i18n="nav_types">Types</a>
+        <a href="#big-four" data-i18n="nav_big4">The Big 4</a>
+        <a href="#toolkit" data-i18n="nav_tools">Creator &amp; Work Apps</a>
+        <a href="#use-cases" data-i18n="nav_cases">Use Cases</a>
+        <a href="#about-edy" data-i18n="nav_about">About Me</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Clay BM / EN Language Switcher (BM First) -->
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" id="langBm" data-lang="bm" aria-pressed="true">BM</button>
+          <button class="lang-btn" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="#stack-finder" class="nav-cta" data-i18n="nav_cta">Find Your Stack</a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#what-is-ai" data-i18n="nav_what">What is AI</a>
+      <a href="#types-of-ai" data-i18n="nav_types">Types of AI</a>
+      <a href="#big-four" data-i18n="nav_big4">The Big 4 Ecosystems</a>
+      <a href="#toolkit" data-i18n="nav_tools">Creator &amp; Work Apps</a>
+      <a href="#use-cases" data-i18n="nav_cases">Real-Life Use Cases</a>
+      <a href="#about-edy" data-i18n="nav_about">About Me</a>
+      <a href="#stack-finder" data-i18n="nav_cta">Find Your Stack</a>
+      <a href="#ask-me" data-i18n="nav_ask">Ask Me More</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="hero_title">AI, explained without the tech jargon.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            You don’t need to know how to code to use AI. Whether you make videos, run an office, analyze spreadsheets, teach kids, or want to build your first app—this visual guide breaks down what AI actually is, which tool does what, and where to start.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#what-is-ai" class="btn btn-primary" data-i18n="hero_btn_start">Start from Scratch</a>
+            <a href="#stack-finder" class="btn btn-secondary" data-i18n="hero_btn_pick">Pick Tools for My Goal</a>
+          </div>
+
+          <div class="hero-jump-strip" aria-label="Quick topic jumps">
+            <span class="jump-label" data-i18n="jump_label">Jump to:</span>
+            <a href="#big-four" class="jump-pill" data-i18n="jump_big4">Gemini vs ChatGPT vs Claude vs Qwen</a>
+            <a href="#toolkit" class="jump-pill" data-i18n="jump_tools">ElevenLabs, Wispr, Flow &amp; more</a>
+            <a href="#use-cases" class="jump-pill" data-i18n="jump_cases">Video, Apps, Office &amp; Kids</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="clay-frame">
+            <img src="assets/hero-ai-guide.jpg" alt="Claymorphism cartoon illustration of Malaysian creators, a hijabi woman with a tablet, a podcaster, and a teacher exploring AI tools" loading="eager" />
+            <figcaption data-i18n="hero_caption">Made for real people—from content creators and office teams to parents and educators.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: WHAT IS AI? -->
+    <section class="section section-alt" id="what-is-ai">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s1_title">What actually is AI?</h2>
+          <p class="section-sub" data-i18n="s1_sub">
+            Think of traditional software as a strict recipe book, and AI as an apprentice who studied millions of examples.
+          </p>
+        </div>
+
+        <div class="clay-card explainer-interactive">
+          <div class="mode-switch" role="tablist" aria-label="Compare Traditional Software vs AI">
+            <button class="mode-btn active" role="tab" aria-selected="true" data-mode="traditional" data-i18n="mode_trad">
+              <span class="mode-dot"></span>
+              Traditional Software (Rules)
+            </button>
+            <button class="mode-btn" role="tab" aria-selected="false" data-mode="ai" data-i18n="mode_ai">
+              <span class="mode-dot"></span>
+              Artificial Intelligence (Patterns)
+            </button>
+          </div>
+
+          <div class="explainer-stage" id="explainerContent">
+            <!-- Populated by app.js for clean BM/EN switching -->
+          </div>
+        </div>
+
+        <div class="analogy-strip">
+          <div class="clay-card analogy-item">
+            <h4 data-i18n="ana1_title">How AI “learns”</h4>
+            <p data-i18n="ana1_body">Instead of memorizing rules, AI reads billions of sentences, images, and videos to spot patterns—just like how a child learns a language by hearing it spoken every day.</p>
+          </div>
+          <div class="clay-card analogy-item">
+            <h4 data-i18n="ana2_title">What is a “Prompt”?</h4>
+            <p data-i18n="ana2_body">A prompt is just your instruction in plain English or BM. The clearer you explain what you want—like briefing a human teammate—the better the result.</p>
+          </div>
+          <div class="clay-card analogy-item">
+            <h4 data-i18n="ana3_title">Chatbot vs. AI Agent</h4>
+            <p data-i18n="ana3_body">A <strong>Chatbot</strong> only talks back to you in a chat box. An <strong>AI Agent</strong> can actually open files, browse, build apps, edit documents, and finish multi-step tasks for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TYPES OF AI -->
+    <section class="section" id="types-of-ai">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s2_title">The 4 types of AI you’ll actually meet</h2>
+          <p class="section-sub" data-i18n="s2_sub">
+            Ignore the academic buzzwords. In everyday work and creativity, AI falls into four simple buckets.
+          </p>
+        </div>
+
+        <div class="types-layout">
+          <article class="clay-card type-band type-chat">
+            <div class="type-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div class="type-body">
+              <h3 data-i18n="t1_title">1. Thinking &amp; Writing AI (LLMs)</h3>
+              <span class="type-examples">ChatGPT · Claude · Gemini · Qwen</span>
+              <p data-i18n="t1_body">Reads, writes, summarizes, translates, brainstorms, and analyzes spreadsheets or PDFs. Great for emails, lesson plans, scripts, and figuring out complex topics.</p>
+            </div>
+          </article>
+
+          <article class="clay-card type-band type-voice">
+            <div class="type-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+            </div>
+            <div class="type-body">
+              <h3 data-i18n="t2_title">2. Voice &amp; Audio AI</h3>
+              <span class="type-examples">ElevenLabs · Wispr Flow</span>
+              <p data-i18n="t2_body">Turns typed scripts into realistic human voiceovers (or clones your own voice), creates music and sound effects, or turns your spoken voice into clean, formatted text while you talk.</p>
+            </div>
+          </article>
+
+          <article class="clay-card type-band type-visual">
+            <div class="type-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="14" height="12" rx="3"/>
+                <path d="m16 10 5-3v10l-5-3z"/>
+              </svg>
+            </div>
+            <div class="type-body">
+              <h3 data-i18n="t3_title">3. Image &amp; Video AI</h3>
+              <span class="type-examples">Higgsfield · Google Flow · Seedance · Nano Banana</span>
+              <p data-i18n="t3_body">Creates custom illustrations, product photos, cinematic b-roll, and animated scenes from a text description or reference photo—no camera crew required.</p>
+            </div>
+          </article>
+
+          <article class="clay-card type-band type-agent">
+            <div class="type-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div class="type-body">
+              <h3 data-i18n="t4_title">4. Action &amp; Builder Agents</h3>
+              <span class="type-examples">Antigravity · Codex · Claude Code</span>
+              <p data-i18n="t4_body">The newest leap: AI that doesn’t just give advice—it actually builds websites, creates educational games, organizes files, and automates workflows step by step.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE BIG 4 ECOSYSTEMS (WITH BRAND LOGOS & THEMES) -->
+    <section class="section section-alt" id="big-four">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s3_title">The Big 4 AI Ecosystems (Chat + Builder)</h2>
+          <p class="section-sub" data-i18n="s3_sub">
+            Every major AI company now has two sides: a friendly <strong>chat app</strong> for everyday thinking, and a <strong>builder agent</strong> that actually creates apps and automates work.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Highlight strength by task">
+          <span class="filter-label" data-i18n="filter_label">Highlight best for:</span>
+          <button class="filter-pill active" data-focus="all" data-i18n="f_all">Overview</button>
+          <button class="filter-pill" data-focus="writing" data-i18n="f_writing">Natural Writing</button>
+          <button class="filter-pill" data-focus="docs" data-i18n="f_docs">Huge PDFs &amp; Docs</button>
+          <button class="filter-pill" data-focus="visuals" data-i18n="f_visuals">Images &amp; Video</button>
+          <button class="filter-pill" data-focus="building" data-i18n="f_building">Building Apps</button>
+          <button class="filter-pill" data-focus="value" data-i18n="f_value">Open &amp; Multilingual</button>
+        </div>
+
+        <div class="ecosystem-grid" id="ecosystemGrid">
+          <!-- GOOGLE: GEMINI + ANTIGRAVITY (Blue/Indigo Theme) -->
+          <article class="clay-card eco-card theme-gemini" data-strengths="docs visuals building">
+            <div class="eco-header eco-google">
+              <div class="eco-top-row">
+                <div class="brand-logo-chip" aria-hidden="true">
+                  <!-- Gemini Sparkle Star Logo -->
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z"/>
+                  </svg>
+                </div>
+                <span class="eco-company">Google</span>
+                <span class="eco-pair-tag" data-i18n="tag_chat_agent">Chat + Agent</span>
+              </div>
+              <h3>Gemini &amp; Antigravity</h3>
+              <p class="eco-tagline" data-i18n="g_tag">Deeply wired into Google apps, Search, images, and full-project building.</p>
+            </div>
+            <div class="eco-body">
+              <div class="pair-split">
+                <div class="pair-half">
+                  <span class="pair-label" data-i18n="lbl_chat">Everyday Chat</span>
+                  <strong>Gemini</strong>
+                  <p data-i18n="g_chat">Built into Gmail, Docs, Sheets &amp; Search. Huge 1M-token memory for long documents, plus <strong>Nano Banana</strong> for fast image creation &amp; edits.</p>
+                </div>
+                <div class="pair-half pair-builder">
+                  <span class="pair-label" data-i18n="lbl_builder">Builder Agent</span>
+                  <strong>Antigravity</strong>
+                  <p data-i18n="g_agent">An agentic workspace that builds full websites, interactive tools, generates media, and runs multi-step workflows automatically.</p>
+                </div>
+              </div>
+              <ul class="eco-highlights">
+                <li data-i18n="g_h1"><strong>Docs &amp; Data:</strong> Reads spreadsheets &amp; massive files effortlessly.</li>
+                <li data-i18n="g_h2"><strong>Visuals:</strong> Nano Banana image generation + Google Flow video.</li>
+                <li data-i18n="g_h3"><strong>Best for:</strong> People already living in Google Workspace &amp; visual builders.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- OPENAI: CHATGPT + CODEX (Crisp Black & White Theme) -->
+          <article class="clay-card eco-card theme-openai" data-strengths="writing visuals building">
+            <div class="eco-header eco-openai">
+              <div class="eco-top-row">
+                <div class="brand-logo-chip chip-bw" aria-hidden="true">
+                  <!-- OpenAI-style Interwoven Knot Mark -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a4.5 4.5 0 0 1 4.5 4.5v1.2l1 .6a4.5 4.5 0 0 1-2.25 8.4H14l-1 .6a4.5 4.5 0 0 1-8.4-2.25v-1.2l-1-.6A4.5 4.5 0 0 1 5.85 5.85H7l1-.6A4.5 4.5 0 0 1 12 3Z"/>
+                    <polygon points="12 8.5 15 10.2 15 13.8 12 15.5 9 13.8 9 10.2"/>
+                  </svg>
+                </div>
+                <span class="eco-company">OpenAI · Black &amp; White</span>
+                <span class="eco-pair-tag" data-i18n="tag_chat_agent">Chat + Agent</span>
+              </div>
+              <h3>ChatGPT &amp; Codex</h3>
+              <p class="eco-tagline" data-i18n="o_tag">The crisp monochrome all-rounder for fast ideas, data, images, and tasks.</p>
+            </div>
+            <div class="eco-body">
+              <div class="pair-split">
+                <div class="pair-half">
+                  <span class="pair-label" data-i18n="lbl_chat">Everyday Chat</span>
+                  <strong>ChatGPT</strong>
+                  <p data-i18n="o_chat">Fast, flexible brainstorming, Deep Research for web reports, drop-in CSV charts, scheduled tasks, and Custom GPTs.</p>
+                </div>
+                <div class="pair-half pair-builder">
+                  <span class="pair-label" data-i18n="lbl_builder">Builder Agent</span>
+                  <strong>Codex</strong>
+                  <p data-i18n="o_agent">OpenAI’s dedicated coding and software agent that can work in the background to build features, fix bugs, and ship projects.</p>
+                </div>
+              </div>
+              <ul class="eco-highlights">
+                <li data-i18n="o_h1"><strong>Brainstorming:</strong> Quickest for generating 10 ideas or options on the spot.</li>
+                <li data-i18n="o_h2"><strong>Images:</strong> Built-in image generation &amp; design mockups.</li>
+                <li data-i18n="o_h3"><strong>Best for:</strong> Generalists who want one familiar app for almost everything.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ANTHROPIC: CLAUDE + CLAUDE CODE (Warm Orange Theme) -->
+          <article class="clay-card eco-card theme-claude" data-strengths="writing docs building">
+            <div class="eco-header eco-anthropic">
+              <div class="eco-top-row">
+                <div class="brand-logo-chip chip-orange" aria-hidden="true">
+                  <!-- Claude Sunburst / Asterisk Mark -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>
+                    <line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/>
+                  </svg>
+                </div>
+                <span class="eco-company">Anthropic · Claude Orange</span>
+                <span class="eco-pair-tag" data-i18n="tag_chat_agent">Chat + Agent</span>
+              </div>
+              <h3>Claude &amp; Claude Code</h3>
+              <p class="eco-tagline" data-i18n="c_tag">The favorite for natural human writing, deep reading, and thoughtful building.</p>
+            </div>
+            <div class="eco-body">
+              <div class="pair-split">
+                <div class="pair-half">
+                  <span class="pair-label" data-i18n="lbl_chat">Everyday Chat</span>
+                  <strong>Claude</strong>
+                  <p data-i18n="c_chat">Writes like a smart human (less robotic), reads up to ~1,000-page PDFs, and builds interactive visual previews right in chat.</p>
+                </div>
+                <div class="pair-half pair-builder">
+                  <span class="pair-label" data-i18n="lbl_builder">Builder Agent</span>
+                  <strong>Claude Code</strong>
+                  <p data-i18n="c_agent">A terminal-based coding agent that edits entire project folders, runs tests, and builds complete apps from plain instructions.</p>
+                </div>
+              </div>
+              <ul class="eco-highlights">
+                <li data-i18n="c_h1"><strong>Writing:</strong> Most natural tone for articles, emails, and scripts.</li>
+                <li data-i18n="c_h2"><strong>Analysis:</strong> Stress-tests your thinking and builds clean Excel/dashboards.</li>
+                <li data-i18n="c_h3"><strong>Best for:</strong> Writers, researchers, and careful multi-step projects.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- ALIBABA: QWEN (Indigo-Violet Theme) -->
+          <article class="clay-card eco-card theme-qwen" data-strengths="value visuals building">
+            <div class="eco-header eco-qwen">
+              <div class="eco-top-row">
+                <div class="brand-logo-chip chip-qwen" aria-hidden="true">
+                  <!-- Qwen Geometric Spark Mark -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8"/>
+                    <path d="M14.5 14.5 19 19"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </div>
+                <span class="eco-company">Alibaba · Qwen Violet</span>
+                <span class="eco-pair-tag" data-i18n="tag_open">Open Ecosystem</span>
+              </div>
+              <h3>Qwen (Chat, Coder &amp; Wan)</h3>
+              <p class="eco-tagline" data-i18n="q_tag">High-performing, multilingual, and open-weight models you can even run privately.</p>
+            </div>
+            <div class="eco-body">
+              <div class="pair-split">
+                <div class="pair-half">
+                  <span class="pair-label" data-i18n="lbl_multi">Everyday &amp; Multilingual</span>
+                  <strong>Qwen Chat</strong>
+                  <p data-i18n="q_chat">Exceptional across English, Chinese, Malay, and Asian languages, with strong reasoning and very low cost.</p>
+                </div>
+                <div class="pair-half pair-builder">
+                  <span class="pair-label" data-i18n="lbl_media">Builder &amp; Media</span>
+                  <strong>Qwen Coder &amp; Wan</strong>
+                  <p data-i18n="q_agent">Open-weight coding models and <strong>Wan</strong> video generation that developers can host privately or use via cloud tools.</p>
+                </div>
+              </div>
+              <ul class="eco-highlights">
+                <li data-i18n="q_h1"><strong>Open-Weight:</strong> Can run on private servers or local computers for privacy.</li>
+                <li data-i18n="q_h2"><strong>Languages:</strong> Top-tier multilingual understanding across Southeast Asia.</li>
+                <li data-i18n="q_h3"><strong>Best for:</strong> Cost-efficient automation, multilingual teams, and custom setups.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SPECIALIZED CREATOR & PRODUCTIVITY APPS -->
+    <section class="section" id="toolkit">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s4_title">Beyond Chatbots: The Specialist Apps</h2>
+          <p class="section-sub" data-i18n="s4_sub">
+            Chatbots are just the brain. These specialist apps give AI a voice, a camera, a memory, and a place to store your work.
+          </p>
+        </div>
+
+        <div class="toolkit-tabs" role="tablist" aria-label="Filter specialist apps by category">
+          <button class="tool-tab active" role="tab" aria-selected="true" data-cat="all" data-i18n="tab_all">All Tools (7)</button>
+          <button class="tool-tab" role="tab" aria-selected="false" data-cat="voice" data-i18n="tab_voice">Voice &amp; Audio</button>
+          <button class="tool-tab" role="tab" aria-selected="false" data-cat="video" data-i18n="tab_video">Video &amp; Filmmaking</button>
+          <button class="tool-tab" role="tab" aria-selected="false" data-cat="workspace" data-i18n="tab_work">Notes &amp; Project Homes</button>
+        </div>
+
+        <div class="toolkit-list" id="toolkitList">
+          <article class="clay-card tool-row" data-cat="voice">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-eleven" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-voice" data-i18n="cat_voice">Voice &amp; Audio</span>
+              </div>
+              <h3>ElevenLabs</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="el_desc"><strong>What it is:</strong> The gold standard for AI voices. Turn any script into lifelike narration in 90+ languages, clone your own voice so you don’t have to re-record, generate background music &amp; sound effects, or dub a video into another language.</p>
+              <p class="tool-example" data-i18n="el_ex"><strong>Real example:</strong> Write a 60-second Reel script, generate a warm Malay or English voiceover in 10 seconds, and add custom sound effects.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="voice">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-wispr" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12v0"/><path d="M8 8v8"/><path d="M12 5v14"/><path d="M16 8v8"/><path d="M20 12v0"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-voice" data-i18n="cat_dict">Voice Dictation</span>
+              </div>
+              <h3>Wispr Flow</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="wf_desc"><strong>What it is:</strong> Talk instead of typing—anywhere on your Mac, Windows, or phone. Unlike old voice-to-text, Wispr Flow removes your “ums” and “ahs,” fixes grammar, and formats emails or prompts cleanly in real time.</p>
+              <p class="tool-example" data-i18n="wf_ex"><strong>Real example:</strong> Speak naturally for 30 seconds into WhatsApp, Gmail, or ChatGPT, and watch a polished paragraph appear 3x faster than typing.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="video">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-higgs" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3"/><path d="M19 16l-2.5-1.5"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-video" data-i18n="cat_vidstudio">AI Video Studio</span>
+              </div>
+              <h3>Higgsfield</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="hf_desc"><strong>What it is:</strong> A creator-focused AI video studio built for social media, ads, and viral reels. Famous for cinematic camera controls (dolly zooms, crash zooms, tracking shots) and keeping characters consistent across clips.</p>
+              <p class="tool-example" data-i18n="hf_ex"><strong>Real example:</strong> Upload one product or character photo and generate dynamic, scroll-stopping video shots for TikTok or Instagram Reels.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="video">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-flow" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-video" data-i18n="cat_film">AI Filmmaking</span>
+              </div>
+              <h3>Google Flow</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="gf_desc"><strong>What it is:</strong> Google’s AI filmmaking workspace powered by its <strong>Veo</strong> video model. Designed like a director’s storyboard: generate clips, control camera angles, extend scenes, and keep characters &amp; lighting consistent.</p>
+              <p class="tool-example" data-i18n="gf_ex"><strong>Real example:</strong> Plan a short brand story frame-by-frame—extending a 5-second opening shot seamlessly into the next scene.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="video">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-seed" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c4-8 6 4 10-4s4 4 6-4"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-video" data-i18n="cat_motion">Motion &amp; Video</span>
+              </div>
+              <h3>Seedance</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="sd_desc"><strong>What it is:</strong> ByteDance’s high-speed AI video generation model. Excels at smooth, natural human motion, multi-shot storytelling, and expressive choreography from a simple prompt or reference image.</p>
+              <p class="tool-example" data-i18n="sd_ex"><strong>Real example:</strong> Turn a static illustration or concept art into a fluid animated sequence with realistic movement.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="workspace">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-obsidian" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L5 9l3 11 4 2 4-2 3-11-7-7z"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-workspace" data-i18n="cat_brain">Second Brain</span>
+              </div>
+              <h3>Obsidian</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="ob_desc"><strong>What it is:</strong> A private, super-fast note-taking app stored as simple text files on your own computer. Think of it as your personal Wikipedia—and because files live locally, AI agents like Antigravity or Claude Code can read and organize your notes for you.</p>
+              <p class="tool-example" data-i18n="ob_ex"><strong>Real example:</strong> Keep all your client briefs, video ideas, and meeting notes in one vault so AI always remembers your style and context.</p>
+            </div>
+          </article>
+
+          <article class="clay-card tool-row" data-cat="workspace">
+            <div class="tool-meta">
+              <div class="tool-logo-row">
+                <span class="mini-logo logo-github" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+                </span>
+                <span class="tool-cat-badge badge-workspace" data-i18n="cat_home">Project Home</span>
+              </div>
+              <h3>GitHub</h3>
+            </div>
+            <div class="tool-desc">
+              <p data-i18n="gh_desc"><strong>What it is:</strong> Think of GitHub as <strong>Google Drive with a time machine</strong> for websites, apps, and digital projects. Every change is saved as a version, so if an AI builder makes a mistake, you can rewind in one click.</p>
+              <p class="tool-example" data-i18n="gh_ex"><strong>Real example:</strong> Host your website code or educational mini-game safely online and publish it live for free.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REAL-LIFE USE CASES (FRAME BY FRAME TRACKS) -->
+    <section class="section section-alt" id="use-cases">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s5_title">What can you actually do with all this?</h2>
+          <p class="section-sub" data-i18n="s5_sub">
+            Click a track below to see how non-technical people combine these tools into real, repeatable workflows.
+          </p>
+        </div>
+
+        <div class="track-accordion" id="trackAccordion">
+          <!-- Rendered by app.js so each track's content opens directly under its title -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE STACK FINDER -->
+    <section class="section" id="stack-finder">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="s6_title">Not sure where to start? Pick your goal.</h2>
+          <p class="section-sub" data-i18n="s6_sub">
+            Select what you want to achieve this week and get a simple 3-step starter recipe.
+          </p>
+        </div>
+
+        <div class="clay-card finder-box">
+          <div class="goal-buttons" role="group" aria-label="Select your goal">
+            <button class="goal-btn active" data-goal="video" data-i18n="g_btn_video">Make a short video / Reel</button>
+            <button class="goal-btn" data-goal="webapp" data-i18n="g_btn_app">Build a simple website or app</button>
+            <button class="goal-btn" data-goal="office" data-i18n="g_btn_office">Write faster &amp; organize notes</button>
+            <button class="goal-btn" data-goal="data" data-i18n="g_btn_data">Understand a messy spreadsheet</button>
+            <button class="goal-btn" data-goal="kids" data-i18n="g_btn_kids">Create a kids’ learning game</button>
+          </div>
+
+          <div class="finder-result" id="finderResult">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: ABOUT ME (EDY) -->
+    <section class="section section-alt" id="about-edy">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual">
+            <figure class="clay-frame">
+              <img src="assets/about-edy-journey.jpg" alt="Claymorphism avatar of Edy surrounded by icons of chemical engineering, port HSE safety, app digitalization, and AI" />
+            </figure>
+          </div>
+          <div class="about-copy">
+            <span class="about-badge" data-i18n="about_badge">About Me · Chemical Eng &amp; OSH</span>
+            <h2 data-i18n="about_title">Hi, I’m Edy. I’m not a computer science grad—and that’s why I built this.</h2>
+            <p class="about-lead" data-i18n="about_lead">
+              My background is in <strong>Chemical Engineering</strong> and <strong>Occupational Safety &amp; Health Management</strong>. Everything I share about AI comes from solving real-world problems on the ground, step by step.
+            </p>
+            <div class="journey-list">
+              <div class="clay-card journey-step">
+                <span class="j-dot j-green"></span>
+                <div>
+                  <strong data-i18n="j1_t">Algae &amp; Biomass Research Engineer</strong>
+                  <p data-i18n="j1_d">Started my career in the lab and field studying algae for biomass energy.</p>
+                </div>
+              </div>
+              <div class="clay-card journey-step">
+                <span class="j-dot j-blue"></span>
+                <div>
+                  <strong data-i18n="j2_t">Safety Officer in Ports</strong>
+                  <p data-i18n="j2_d">Moved into port operations as an HSE Officer—managing frontline safety and risk management.</p>
+                </div>
+              </div>
+              <div class="clay-card journey-step">
+                <span class="j-dot j-orange"></span>
+                <div>
+                  <strong data-i18n="j3_t">HSE Digitalization &amp; Process Builder</strong>
+                  <p data-i18n="j3_d">Started building practical apps, digitalizing HSE workflows, and improving daily work processes.</p>
+                </div>
+              </div>
+              <div class="clay-card journey-step">
+                <span class="j-dot j-violet"></span>
+                <div>
+                  <strong data-i18n="j4_t">AI Enthusiast for Everyday People</strong>
+                  <p data-i18n="j4_d">Now helping non-tech creators, teams, parents, and educators turn AI into real tools and stories.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: ASK ME / FRAME BY FRAME CTA -->
+    <section class="section section-cta" id="ask-me">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h2 data-i18n="cta_title">Curious to try one of these—or want to see how it works live?</h2>
+          <p data-i18n="cta_body">
+            AI moves fast, and the best way to learn isn’t reading 50 articles—it’s building one real thing that saves you time or brings your idea to life. If any part of this guide sparked an idea for your content, business, classroom, or personal project, reach out and ask me!
+          </p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary-light" id="askMeBtn" data-i18n="cta_btn">Ask Me About AI</button>
+            <a href="https://framekita.vercel.app/join.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light" data-i18n="cta_fbf">Explore Frame by Frame</a>
+            <a href="#top" class="btn btn-ghost-light" data-i18n="cta_top">Back to Top</a>
+          </div>
+        </div>
+        <div class="cta-note-card">
+          <h3 data-i18n="cta_q_title">Great first questions to ask me:</h3>
+          <ul>
+            <li data-i18n="cta_q1">“How do I set up a voice-to-Reel workflow for my brand?”</li>
+            <li data-i18n="cta_q2">“Can you show me how to build a simple app with Antigravity?”</li>
+            <li data-i18n="cta_q3">“What’s the best AI setup for my child’s age or school subject?”</li>
+            <li data-i18n="cta_q4">“How do I connect Obsidian so AI remembers my work?”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p data-i18n="footer_left"><strong>AI Field Guide</strong> · Dihasilkan dengan sentuhan manusia sebagai modul bukan teknikal untuk <em>Frame by Frame</em>.</p>
+        <p class="footer-ai-note" data-i18n="footer_ai_note">Ilustrasi pada halaman ini dijana menggunakan AI untuk tujuan penerangan visual.</p>
+      </div>
+
+      <div class="footer-policy-grid">
+        <div class="footer-policy-box">
+          <h4 data-i18n="pol_disc_t">Penafian Pendidikan &amp; Pandangan Peribadi</h4>
+          <p data-i18n="pol_disc_b">Kandungan ini disediakan untuk tujuan pendidikan dan penerangan umum sahaja. Ia mencerminkan pandangan peribadi pengarang dan tidak mewakili mana-mana majikan atau organisasi. Ciri, harga, dan keupayaan alat AI boleh berubah mengikut penyedia masing-masing.</p>
+        </div>
+        <div class="footer-policy-box">
+          <h4 data-i18n="pol_tm_t">Tanda Dagangan &amp; Hak Milik</h4>
+          <p data-i18n="pol_tm_b">Semua nama produk, tema jenama, dan tanda dagangan (Gemini, Antigravity, ChatGPT, Codex, Claude, Qwen, ElevenLabs, Wispr Flow, Higgsfield, Google Flow, Seedance, Obsidian, GitHub) adalah milik pemilik masing-masing dan dipaparkan tanpa tajaan rasmi.</p>
+        </div>
+        <div class="footer-policy-box">
+          <h4 data-i18n="pol_priv_t">Polisi Privasi &amp; Data</h4>
+          <p data-i18n="pol_priv_b">Halaman ini tidak mengumpul data peribadi atau menggunakan kuki penjejakan. Bot di halaman ini berjalan 100% di dalam pelayar anda. E-mel yang dihantar ke aisafetymy@gmail.com hanya digunakan untuk membalas pertanyaan anda.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Edy Avatar Bot -->
+  <div class="bot-widget" id="botWidget">
+    <div class="clay-card bot-window" id="botWindow" hidden role="dialog" aria-label="Ask Edy Bot">
+      <div class="bot-header">
+        <div class="bot-identity">
+          <img src="assets/edy-logo-clay.jpg" alt="Edy Bot Avatar" class="bot-avatar-sm" />
+          <div>
+            <strong data-i18n="bot_name">Edy</strong>
+            <span data-i18n="bot_status">Answers from this guide · BM/EN</span>
+          </div>
+        </div>
+        <button type="button" class="bot-close" id="botCloseBtn" aria-label="Close chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="bot-messages" id="botMessages" aria-live="polite"></div>
+
+      <div class="bot-quick-chips" id="botChips"></div>
+
+      <form class="bot-form" id="botForm">
+        <input type="text" id="botInput" autocomplete="off" placeholder="Ask about Gemini, video, kids..." data-i18n-placeholder="bot_placeholder" />
+        <button type="submit" class="bot-send" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="bot-launcher" id="botLauncher" aria-label="Open Ask Edy Bot" aria-expanded="false">
+      <img src="assets/edy-logo-clay.jpg" alt="Ask Edy Bot" />
+      <span class="bot-launcher-pill" data-i18n="bot_pill">Ask Edy</span>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

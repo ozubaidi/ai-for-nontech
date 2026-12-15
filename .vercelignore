@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+.git
+.gitignore
+.impeccable
+node_modules
+README.md
+*.log
