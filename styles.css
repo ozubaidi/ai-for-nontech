@@ -1083,6 +1083,119 @@ p { margin: 0; }
   box-shadow: var(--clay-shadow-sm);
 }
 
+/* Section 5B: Jargon Cheat Sheet */
+.jargon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.jargon-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.jargon-tab {
+  background: var(--bg-surface);
+  border: none;
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  box-shadow: var(--clay-shadow-sm);
+  transition: all 0.2s var(--ease-bounce);
+}
+
+.jargon-tab.active {
+  background: var(--claude-orange);
+  color: #FFFFFF;
+  box-shadow: var(--clay-btn-shadow);
+}
+
+.jargon-search-wrap {
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.jargon-search {
+  width: 100%;
+  border: none;
+  background: var(--bg-surface);
+  border-radius: 999px;
+  padding: 0.65rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  box-shadow: inset 2px 3px 6px rgba(46, 38, 28, 0.08), var(--clay-shadow-sm);
+}
+
+.jargon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.jargon-card {
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-md);
+}
+
+.jargon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.jargon-card h3 {
+  font-size: 1.2rem;
+}
+
+.jargon-cat-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.jcat-coding { background: var(--claude-soft); color: #B44D2C; }
+.jcat-tools { background: var(--gemini-soft); color: var(--gemini-blue); }
+.jcat-publish { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+.jcat-app { background: var(--qwen-soft); color: var(--qwen-violet); }
+.jcat-bonus { background: var(--codex-soft); color: var(--ink-primary); }
+
+.jargon-meaning {
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  margin-bottom: 0.6rem;
+}
+
+.jargon-analogy {
+  font-size: 0.89rem;
+  color: var(--ink-primary);
+  background: var(--bg-page);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 2px 2px 5px rgba(46, 38, 28, 0.06);
+}
+
+.jargon-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: var(--ink-muted);
+}
+
 /* Section 6: Stack Finder */
 .finder-box {
   padding: 2rem;
@@ -1588,7 +1701,7 @@ p { margin: 0; }
   .brand-badge { display: none; }
   .hero { padding: 3rem 0 2.5rem; }
   .section { padding: 3.25rem 0; }
-  .pair-split, .tool-row { grid-template-columns: 1fr; }
+  .pair-split, .tool-row, .jargon-grid { grid-template-columns: 1fr; }
   .explainer-diagram { flex-direction: column; }
   .flow-arrow { transform: rotate(90deg); }
 }

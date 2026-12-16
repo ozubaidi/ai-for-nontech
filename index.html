@@ -40,6 +40,7 @@
         <a href="#big-four" data-i18n="nav_big4">The Big 4</a>
         <a href="#toolkit" data-i18n="nav_tools">Creator &amp; Work Apps</a>
         <a href="#use-cases" data-i18n="nav_cases">Use Cases</a>
+        <a href="#jargon-notes" data-i18n="nav_jargon">Kamus Istilah</a>
         <a href="#about-edy" data-i18n="nav_about">About Me</a>
       </nav>
 
@@ -68,6 +69,7 @@
       <a href="#big-four" data-i18n="nav_big4">The Big 4 Ecosystems</a>
       <a href="#toolkit" data-i18n="nav_tools">Creator &amp; Work Apps</a>
       <a href="#use-cases" data-i18n="nav_cases">Real-Life Use Cases</a>
+      <a href="#jargon-notes" data-i18n="nav_jargon">Kamus Istilah</a>
       <a href="#about-edy" data-i18n="nav_about">About Me</a>
       <a href="#stack-finder" data-i18n="nav_cta">Find Your Stack</a>
       <a href="#ask-me" data-i18n="nav_ask">Ask Me More</a>
@@ -543,6 +545,36 @@
 
         <div class="track-accordion" id="trackAccordion">
           <!-- Rendered by app.js so each track's content opens directly under its title -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5B: TECH & AI JARGON CHEAT SHEET -->
+    <section class="section" id="jargon-notes">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="sj_title">Kamus Santai: Istilah AI &amp; Tech</h2>
+          <p class="section-sub" data-i18n="sj_sub">
+            Bila anda guna AI untuk bina aplikasi atau automasi, anda akan selalu dengar perkataan di bawah. Ini maksudnya dalam bahasa harian—tanpa pening kepala.
+          </p>
+        </div>
+
+        <div class="jargon-controls">
+          <div class="jargon-tabs" role="tablist" aria-label="Filter jargon by topic">
+            <button class="jargon-tab active" role="tab" aria-selected="true" data-jcat="all" data-i18n="jt_all">Semua (20)</button>
+            <button class="jargon-tab" role="tab" aria-selected="false" data-jcat="coding" data-i18n="jt_coding">Cara Coding AI</button>
+            <button class="jargon-tab" role="tab" aria-selected="false" data-jcat="tools" data-i18n="jt_tools">Alat &amp; Sambungan</button>
+            <button class="jargon-tab" role="tab" aria-selected="false" data-jcat="publish" data-i18n="jt_publish">Simpan &amp; Terbit</button>
+            <button class="jargon-tab" role="tab" aria-selected="false" data-jcat="app" data-i18n="jt_app">Struktur Aplikasi</button>
+            <button class="jargon-tab" role="tab" aria-selected="false" data-jcat="bonus" data-i18n="jt_bonus">Istilah Bonus</button>
+          </div>
+          <div class="jargon-search-wrap">
+            <input type="search" id="jargonSearch" class="jargon-search" placeholder="Cari istilah (cth: MCP, Vibe Coding, Localhost)..." data-i18n-placeholder="j_search_ph" aria-label="Search jargon terms" />
+          </div>
+        </div>
+
+        <div class="jargon-grid" id="jargonGrid">
+          <!-- Rendered by app.js -->
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@ const TRANSLATIONS = {
     nav_big4: "The Big 4",
     nav_tools: "Creator & Work Apps",
     nav_cases: "Use Cases",
+    nav_jargon: "Tech Jargon",
     nav_about: "About Me",
     nav_cta: "Find Your Stack",
     nav_ask: "Ask Me More",
@@ -119,6 +120,15 @@ const TRANSLATIONS = {
     tr_data_s: "Messy spreadsheets to clear charts",
     tr_edu_t: "Education & Kids",
     tr_edu_s: "Early childhood games, school & uni",
+    sj_title: "Plain-English Cheat Sheet: AI &amp; Tech Jargon",
+    sj_sub: "When you use AI to build apps or automate work, you’ll hear these words a lot. Here’s what they actually mean—without the headache.",
+    jt_all: "All (21)",
+    jt_coding: "AI Coding Approach",
+    jt_tools: "Tools &amp; Connections",
+    jt_publish: "Saving &amp; Publishing",
+    jt_app: "App Anatomy",
+    jt_bonus: "Bonus Jargon",
+    j_search_ph: "Search a term (e.g. MCP, Vibe Coding, Localhost)...",
     s6_title: "Not sure where to start? Pick your goal.",
     s6_sub: "Select what you want to achieve this week and get a simple 3-step starter recipe.",
     g_btn_video: "Make a short video / Reel",
@@ -167,6 +177,7 @@ const TRANSLATIONS = {
     nav_big4: "4 Gergasi AI",
     nav_tools: "Aplikasi Kreatif & Kerja",
     nav_cases: "Kegunaan Sebenar",
+    nav_jargon: "Kamus Istilah",
     nav_about: "Tentang Saya",
     nav_cta: "Cari Pilihan Anda",
     nav_ask: "Tanya Saya",
@@ -278,6 +289,15 @@ const TRANSLATIONS = {
     tr_data_s: "Fail Excel serabut jadi carta jelas",
     tr_edu_t: "Pendidikan & Kanak-kanak",
     tr_edu_s: "Permainan prasekolah, sekolah & uni",
+    sj_title: "Kamus Santai: Istilah AI &amp; Tech",
+    sj_sub: "Bila anda guna AI untuk bina aplikasi atau automasi, anda akan selalu dengar perkataan di bawah. Ini maksudnya dalam bahasa harian—tanpa pening kepala.",
+    jt_all: "Semua (21)",
+    jt_coding: "Cara Coding AI",
+    jt_tools: "Alat &amp; Sambungan",
+    jt_publish: "Simpan &amp; Terbit",
+    jt_app: "Struktur Aplikasi",
+    jt_bonus: "Istilah Bonus",
+    j_search_ph: "Cari istilah (cth: MCP, Vibe Coding, Localhost)...",
     s6_title: "Tak pasti nak mula mana? Pilih matlamat anda.",
     s6_sub: "Pilih apa yang anda nak capai minggu ini dan dapatkan resipi permulaan 3 langkah.",
     g_btn_video: "Buat video pendek / Reel",
@@ -626,6 +646,285 @@ let currentLang = "bm";
 let currentMode = "traditional";
 let currentTrack = "creator";
 let currentGoal = "video";
+let currentJargonCat = "all";
+let currentJargonSearch = "";
+
+const JARGON_CAT_LABELS = {
+  en: {
+    coding: "AI Coding",
+    tools: "Tools & Connections",
+    publish: "Saving & Publishing",
+    app: "App Anatomy",
+    bonus: "Bonus Jargon"
+  },
+  bm: {
+    coding: "Cara Coding AI",
+    tools: "Alat & Sambungan",
+    publish: "Simpan & Terbit",
+    app: "Struktur Aplikasi",
+    bonus: "Istilah Bonus"
+  }
+};
+
+const JARGON_TERMS = [
+  // AI Coding Approach
+  {
+    cat: "coding",
+    term: "Vibe Coding",
+    en: {
+      meaning: "Building apps or websites by describing what you want in plain words to an AI agent, checking the result, and tweaking it—without writing code yourself.",
+      analogy: "<strong>Think of it like:</strong> Being the film director who guides the look and feel while the AI crew builds the set."
+    },
+    bm: {
+      meaning: "Membina aplikasi atau laman web dengan menerangkan apa yang anda mahu dalam bahasa biasa kepada ejen AI, semak hasilnya, dan ubah suai—tanpa perlu tulis kod sendiri.",
+      analogy: "<strong>Bayangkan macam:</strong> Jadi pengarah filem yang tentukan arah dan gaya, manakala kru AI yang siapkan semua kerja teknikal."
+    }
+  },
+  {
+    cat: "coding",
+    term: "Prompting",
+    en: {
+      meaning: "The instruction or question you type (or speak) to guide AI. Better context and examples in your prompt give much better outputs.",
+      analogy: "<strong>Think of it like:</strong> Giving a clear brief to a new teammate—telling them who it’s for, the tone, and what “done” looks like."
+    },
+    bm: {
+      meaning: "Arahan atau soalan yang anda taip (atau cakap) untuk membimbing AI. Lagi jelas konteks dan contoh yang anda beri, lagi tepat hasilnya.",
+      analogy: "<strong>Bayangkan macam:</strong> Memberi taklimat jelas kepada rakan sekerja baharu—siapa sasarannya, nada ayat, dan rupa hasil akhir."
+    }
+  },
+  {
+    cat: "coding",
+    term: "Agentic AI / AI Agent",
+    en: {
+      meaning: "AI that doesn’t just chat back—it can plan steps, open files, run tools, search, test its own work, and finish a multi-step job for you.",
+      analogy: "<strong>Think of it like:</strong> A chatbot is a helpful receptionist; an AI agent is an assistant who actually goes and completes the errand."
+    },
+    bm: {
+      meaning: "AI yang bukan sekadar berbual—ia boleh merancang langkah, buka fail, guna alat, menguji hasil kerja sendiri, dan menyiapkan tugasan berperingkat untuk anda.",
+      analogy: "<strong>Bayangkan macam:</strong> Chatbot itu macam penyambut tetamu; Ejen AI pula pembantu yang terus pergi siapkan kerja sampai selesai."
+    }
+  },
+  {
+    cat: "coding",
+    term: "Context Window",
+    en: {
+      meaning: "The AI’s short-term working memory during one chat. Everything you paste in (PDFs, messages, code) must fit inside this window so the AI remembers it.",
+      analogy: "<strong>Think of it like:</strong> The size of your desk—a bigger desk lets you spread out a 500-page report without forgetting page 1."
+    },
+    bm: {
+      meaning: "Memori jangka pendek AI dalam satu sesi chat. Semua fail PDF, mesej, dan kod yang anda masukkan perlu muat dalam ruang ini supaya AI kekal ingat.",
+      analogy: "<strong>Bayangkan macam:</strong> Saiz meja kerja anda—meja yang lebih besar membolehkan anda bentang laporan 500 muka surat tanpa lupa muka surat pertama."
+    }
+  },
+  // Tools & Connections
+  {
+    cat: "tools",
+    term: "CLI (Command Line)",
+    en: {
+      meaning: "A text-only screen (like Terminal on Mac) where you type short commands instead of clicking buttons. Tools like Claude Code and Codex often run here.",
+      analogy: "<strong>Think of it like:</strong> Talking directly to the engine room with short text orders instead of using a steering wheel."
+    },
+    bm: {
+      meaning: "Skrin berasaskan teks (seperti Terminal di Mac) di mana anda taip arahan ringkas berbanding klik butang. Alat seperti Claude Code dan Codex sering berjalan di sini.",
+      analogy: "<strong>Bayangkan macam:</strong> Bercakap terus dengan bilik enjin menggunakan arahan teks ringkas berbanding menekan butang biasa."
+    }
+  },
+  {
+    cat: "tools",
+    term: "IDE (Code Workspace)",
+    en: {
+      meaning: "The main workshop app where projects are built and previewed—combining your file list, editor, and AI assistant in one window (e.g., Antigravity, VS Code, Cursor).",
+      analogy: "<strong>Think of it like:</strong> Microsoft Word, but built specifically for organizing websites, apps, and project folders."
+    },
+    bm: {
+      meaning: "Aplikasi bengkel utama tempat projek dibina dan dipratonton—menggabungkan senarai fail, penyunting, dan pembantu AI dalam satu tetingkap (cth: Antigravity, VS Code, Cursor).",
+      analogy: "<strong>Bayangkan macam:</strong> Microsoft Word, tetapi direka khas untuk menyusun laman web, aplikasi, dan folder projek."
+    }
+  },
+  {
+    cat: "tools",
+    term: "MCP (Model Context Protocol)",
+    en: {
+      meaning: "A universal connector standard that lets AI safely plug into your real apps—like Obsidian, Google Drive, Gmail, or Stripe—without custom hacks.",
+      analogy: "<strong>Think of it like:</strong> USB-C for AI—one standard cable so your AI can talk to your notes, calendar, and tools."
+    },
+    bm: {
+      meaning: "Standard penyambung universal yang membolehkan AI berhubung dengan selamat ke aplikasi sebenar anda—seperti Obsidian, Google Drive, Gmail, atau Stripe.",
+      analogy: "<strong>Bayangkan macam:</strong> Kabel USB-C untuk AI—satu sambungan standard supaya AI boleh berhubung dengan nota, kalendar, dan alat anda."
+    }
+  },
+  {
+    cat: "tools",
+    term: "API",
+    en: {
+      meaning: "A secure messenger rulebook that lets two different apps talk to each other automatically in the background (e.g., your site calling ElevenLabs for audio).",
+      analogy: "<strong>Think of it like:</strong> A restaurant waiter who takes your order to the kitchen and brings back the dish—you never have to step into the kitchen."
+    },
+    bm: {
+      meaning: "Peraturan penghubung selamat yang membolehkan dua aplikasi berlainan bercakap secara automatik di belakang tabir (cth: laman anda meminta audio dari ElevenLabs).",
+      analogy: "<strong>Bayangkan macam:</strong> Pelayan restoran yang bawa pesanan anda ke dapur dan hidangkan makanan—anda tak perlu masuk ke dapur sendiri."
+    }
+  },
+  // Saving & Publishing
+  {
+    cat: "publish",
+    term: "Git",
+    en: {
+      meaning: "A local version-control system on your computer that records every save (“commit”) of your project so you can undo mistakes anytime.",
+      analogy: "<strong>Think of it like:</strong> Save points in a video game—if a new change breaks something, you reload the last working save."
+    },
+    bm: {
+      meaning: "Sistem kawalan versi di komputer anda yang merekod setiap simpanan (“commit”) projek supaya anda boleh undur semula jika berlaku kesilapan.",
+      analogy: "<strong>Bayangkan macam:</strong> Save point dalam permainan video—kalau perubahan baharu rosakkan sesuatu, anda boleh undur ke versi yang elok."
+    }
+  },
+  {
+    cat: "publish",
+    term: "GitHub",
+    en: {
+      meaning: "An online home for your Git projects. It backs up your files in the cloud, lets you share code, and connects directly to hosting platforms like Vercel.",
+      analogy: "<strong>Think of it like:</strong> Google Drive specifically built for digital projects, complete with a full history of every edit."
+    },
+    bm: {
+      meaning: "Rumah dalam talian untuk projek Git anda. Ia membuat salinan sandaran di awan, memudahkan perkongsian, dan bersambung terus ke hos seperti Vercel.",
+      analogy: "<strong>Bayangkan macam:</strong> Google Drive yang dibina khas untuk projek digital, lengkap dengan sejarah setiap suntingan."
+    }
+  },
+  {
+    cat: "publish",
+    term: "Repo (Repository)",
+    en: {
+      meaning: "Short for repository—simply the main project folder (on your computer or GitHub) that holds all the files, images, and history for one website or app.",
+      analogy: "<strong>Think of it like:</strong> One dedicated binder or folder for a single project."
+    },
+    bm: {
+      meaning: "Singkatan untuk repository—iaitu folder utama projek (di komputer atau GitHub) yang menyimpan semua fail, gambar, dan sejarah untuk satu laman web atau aplikasi.",
+      analogy: "<strong>Bayangkan macam:</strong> Satu fail induk khas untuk menyimpan semua dokumen bagi satu projek."
+    }
+  },
+  {
+    cat: "publish",
+    term: "Deploy / Hosting",
+    en: {
+      meaning: "Taking your project off your laptop and putting it on a live public server (like Vercel or Cloudflare) so anyone can open it via a real link.",
+      analogy: "<strong>Think of it like:</strong> Moving your finished cake from your home oven into a shop display window where customers can enjoy it."
+    },
+    bm: {
+      meaning: "Mengalih projek dari komputer riba anda ke pelayan awam (seperti Vercel atau Cloudflare) supaya sesiapa sahaja boleh membukanya melalui pautan sebenar.",
+      analogy: "<strong>Bayangkan macam:</strong> Mengeluarkan kek yang sudah siap dibakar di rumah ke rak pameran kedai untuk dinikmati pelanggan."
+    }
+  },
+  // App Anatomy
+  {
+    cat: "app",
+    term: "Frontend",
+    en: {
+      meaning: "Everything the visitor actually sees and clicks in their browser—buttons, colors, text, images, and animations.",
+      analogy: "<strong>Think of it like:</strong> The dining room, menu, and decor of a restaurant."
+    },
+    bm: {
+      meaning: "Semua benda yang pelawat nampak dan klik dalam pelayar web—butang, warna, teks, gambar, dan animasi.",
+      analogy: "<strong>Bayangkan macam:</strong> Ruang makan, buku menu, dan hiasan hadapan sebuah restoran."
+    }
+  },
+  {
+    cat: "app",
+    term: "Backend",
+    en: {
+      meaning: "The hidden engine running on a server—handling logins, payments, secret keys, and business rules that visitors shouldn’t see or tamper with.",
+      analogy: "<strong>Think of it like:</strong> The restaurant’s kitchen and cash register behind the counter."
+    },
+    bm: {
+      meaning: "Enjin tersembunyi yang berjalan di pelayan—mengurus log masuk, pembayaran, kunci rahsia, dan logik yang pelawat tak patut nampak atau ubah.",
+      analogy: "<strong>Bayangkan macam:</strong> Dapur restoran dan mesin tunai di belakang kaunter."
+    }
+  },
+  {
+    cat: "app",
+    term: "Database",
+    en: {
+      meaning: "Organized permanent storage (like Firestore or Supabase) where user accounts, orders, or saved notes live even after you close the page.",
+      analogy: "<strong>Think of it like:</strong> The filing cabinet or digital spreadsheet that remembers every customer and order."
+    },
+    bm: {
+      meaning: "Ruang simpanan kekal yang tersusun (seperti Firestore atau Supabase) untuk menyimpan akaun pengguna, tempahan, atau nota walaupun halaman ditutup.",
+      analogy: "<strong>Bayangkan macam:</strong> Kabinet fail atau jadual digital yang mengingati setiap pelanggan dan rekod."
+    }
+  },
+  {
+    cat: "app",
+    term: "Localhost",
+    en: {
+      meaning: "A private test address (like localhost:8765) that only runs on your own computer. Nobody on the internet can see it while you’re experimenting.",
+      analogy: "<strong>Think of it like:</strong> Rehearsing in your own living room before opening the doors to the public."
+    },
+    bm: {
+      meaning: "Alamat ujian peribadi (seperti localhost:8765) yang hanya berjalan di komputer anda sendiri. Orang luar di internet tak boleh nampak semasa anda mencuba.",
+      analogy: "<strong>Bayangkan macam:</strong> Berlatih di ruang tamu rumah sendiri sebelum membuka pintu kepada orang ramai."
+    }
+  },
+  {
+    cat: "app",
+    term: "Cloud",
+    en: {
+      meaning: "Powerful computers owned by companies like Google, Amazon, or Vercel that stay online 24/7 so your apps, files, and AI models work anywhere.",
+      analogy: "<strong>Think of it like:</strong> Renting electricity from the grid instead of building your own power generator at home."
+    },
+    bm: {
+      meaning: "Komputer berkuasa tinggi milik syarikat seperti Google, Amazon, atau Vercel yang sentiasa hidup 24/7 supaya aplikasi dan fail anda boleh diakses di mana-mana.",
+      analogy: "<strong>Bayangkan macam:</strong> Guna bekalan elektrik dari TNB berbanding membina generator sendiri di rumah."
+    }
+  },
+  // Bonus Jargon
+  {
+    cat: "bonus",
+    term: "Token",
+    en: {
+      meaning: "Small chunks of text (roughly ¾ of a word) that AI uses to read, think, and calculate usage costs.",
+      analogy: "<strong>Think of it like:</strong> Metered words—how AI measures how much it has read and written."
+    },
+    bm: {
+      meaning: "Potongan kecil teks (kira-kira ¾ daripada satu perkataan) yang digunakan AI untuk membaca, berfikir, dan mengira kos penggunaan.",
+      analogy: "<strong>Bayangkan macam:</strong> Unit sukatan perkataan—cara AI mengukur berapa banyak yang telah dibaca dan ditulis."
+    }
+  },
+  {
+    cat: "bonus",
+    term: "Hallucination",
+    en: {
+      meaning: "When an AI confidently invents a wrong fact, fake link, or non-existent law because it’s predicting plausible words rather than checking truth.",
+      analogy: "<strong>Think of it like:</strong> Someone bluffing smoothly in a meeting—always verify important facts and numbers."
+    },
+    bm: {
+      meaning: "Apabila AI mereka-reka fakta palsu, pautan tak wujud, atau undang-undang salah dengan penuh yakin kerana ia meneka corak ayat.",
+      analogy: "<strong>Bayangkan macam:</strong> Seseorang yang ‘tembak’ jawapan dengan yakin dalam mesyuarat—sentiasa semak fakta dan nombor penting."
+    }
+  },
+  {
+    cat: "bonus",
+    term: "Open-Source / Open-Weight",
+    en: {
+      meaning: "Software or AI models (like Qwen) whose blueprint is shared publicly so anyone can inspect, customize, or run them privately on their own hardware.",
+      analogy: "<strong>Think of it like:</strong> A published recipe anyone can cook at home, versus a secret restaurant sauce."
+    },
+    bm: {
+      meaning: "Perisian atau model AI (seperti Qwen) yang pelannya dikongsi secara terbuka supaya sesiapa boleh semak, ubah suai, atau jalankan secara peribadi.",
+      analogy: "<strong>Bayangkan macam:</strong> Resipi masakan terbuka yang boleh anda masak sendiri di rumah, berbanding sos rahsia restoran."
+    }
+  },
+  {
+    cat: "bonus",
+    term: "Domain & SSL (HTTPS)",
+    en: {
+      meaning: "Your Domain is your readable web address (like framekita.vercel.app), and SSL is the padlock encryption that keeps visitor data safe.",
+      analogy: "<strong>Think of it like:</strong> Your shop’s street address on Google Maps plus a locked armored delivery van."
+    },
+    bm: {
+      meaning: "Domain ialah alamat web yang mudah dibaca (cth: framekita.vercel.app), manakala SSL ialah kunci keselamatan (mangga hijau) yang melindungi data pelawat.",
+      analogy: "<strong>Bayangkan macam:</strong> Alamat kedai anda di papan tanda jalan, lengkap dengan kawalan keselamatan bertutup."
+    }
+  }
+];
 
 function renderExplainer() {
   const data = EXPLAINER_MODES[currentLang][currentMode];
@@ -774,7 +1073,48 @@ function applyLanguage(lang) {
   renderExplainer();
   renderTrack();
   renderFinder();
+  renderJargon();
   if (typeof renderBotChips === "function") renderBotChips();
+}
+
+function renderJargon() {
+  const grid = document.getElementById("jargonGrid");
+  if (!grid) return;
+
+  const q = currentJargonSearch.trim().toLowerCase();
+  const filtered = JARGON_TERMS.filter((item) => {
+    const matchesCat = currentJargonCat === "all" || item.cat === currentJargonCat;
+    if (!matchesCat) return false;
+    if (!q) return true;
+    const text = `${item.term} ${item[currentLang].meaning} ${item[currentLang].analogy}`.toLowerCase();
+    return text.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    const emptyMsg =
+      currentLang === "bm"
+        ? "Tiada istilah sepadan ditemui. Cuba kata kunci lain atau tanya Edy di sudut kanan bawah!"
+        : "No matching term found. Try another keyword or ask Edy in the bottom-right chat!";
+    grid.innerHTML = `<div class="clay-card jargon-empty">${emptyMsg}</div>`;
+    return;
+  }
+
+  const catLabels = JARGON_CAT_LABELS[currentLang];
+  grid.innerHTML = filtered
+    .map((item) => {
+      const copy = item[currentLang];
+      return `
+        <article class="clay-card jargon-card">
+          <div class="jargon-card-top">
+            <h3>${item.term}</h3>
+            <span class="jargon-cat-pill jcat-${item.cat}">${catLabels[item.cat]}</span>
+          </div>
+          <p class="jargon-meaning">${copy.meaning}</p>
+          <p class="jargon-analogy">${copy.analogy}</p>
+        </article>
+      `;
+    })
+    .join("");
 }
 
 // --- Edy Knowledge-Base Bot (100% Client-Side + Email Fallback) ---
@@ -949,6 +1289,19 @@ const BOT_KB = [
       href: "https://framekita.vercel.app/join.html",
       external: true
     }
+  },
+  {
+    keys: ["vibe coding", "context window", "cli", "ide", "mcp", "api", "git", "repo", "deploy", "hosting", "frontend", "backend", "database", "localhost", "cloud", "token", "hallucination", "ssl", "domain", "jargon", "istilah", "kamus"],
+    en: {
+      text: "Check out our <strong>Plain-English Cheat Sheet</strong>! It explains Vibe Coding, Context Window, CLI, IDE, MCP, API, Git/Repo/Deploy, Frontend/Backend/Database, Localhost, Cloud, and more with simple analogies.",
+      linkText: "Jump to Tech Jargon Cheat Sheet",
+      href: "#jargon-notes"
+    },
+    bm: {
+      text: "Lihat bahagian <strong>Kamus Santai: Istilah AI &amp; Tech</strong>! Ia terangkan Vibe Coding, Context Window, CLI, IDE, MCP, API, Git/Repo/Deploy, Frontend/Backend/Database, Localhost, Cloud, dan banyak lagi dalam bahasa harian.",
+      linkText: "Pergi ke Kamus Istilah",
+      href: "#jargon-notes"
+    }
   }
 ];
 
@@ -1102,6 +1455,30 @@ document.addEventListener("DOMContentLoaded", () => {
       renderFinder();
     });
   });
+
+  // Jargon Cheat Sheet Tabs & Search
+  const jargonTabs = document.querySelectorAll(".jargon-tab");
+  const jargonSearch = document.getElementById("jargonSearch");
+
+  jargonTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      currentJargonCat = tab.dataset.jcat;
+      jargonTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      renderJargon();
+    });
+  });
+
+  if (jargonSearch) {
+    jargonSearch.addEventListener("input", (e) => {
+      currentJargonSearch = e.target.value;
+      renderJargon();
+    });
+  }
 
   // Smooth Back-to-Top handler (sticky header #top alone won't scroll when sticky)
   document.querySelectorAll('a[href="#top"]').forEach((link) => {
