@@ -213,14 +213,15 @@ p { margin: 0; }
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.1rem;
 }
 
 .main-nav a {
   text-decoration: none;
   color: var(--ink-secondary);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
   transition: color 0.18s ease;
 }
 
@@ -1673,6 +1674,23 @@ p { margin: 0; }
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .brand-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 1060px) {
+  .main-nav,
+  .nav-cta {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .explainer-grid,
@@ -1685,15 +1703,6 @@ p { margin: 0; }
   .analogy-strip,
   .footer-policy-grid {
     grid-template-columns: 1fr;
-  }
-
-  .main-nav,
-  .nav-cta {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: inline-flex;
   }
 }
 
